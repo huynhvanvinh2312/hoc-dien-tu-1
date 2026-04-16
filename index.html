@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Chương 1: Chất Bán Dẫn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .p-n-junction {
+            background: linear-gradient(to right, #f87171 50%, #60a5fa 50%);
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .depletion-zone {
+            position: absolute;
+            width: 20px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            border-left: 2px dashed #333;
+            border-right: 2px dashed #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-blue-800 text-white p-6 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">Gia Sư Điện Tử Cơ Sở</h1>
+                <p class="text-blue-200">Lộ trình học Chương 1: Vật liệu Bán dẫn</p>
+            </div>
+            <div class="text-right hidden md:block">
+                <span class="bg-blue-700 px-3 py-1 rounded-full text-sm italic">Chuyên gia: Mechatronics Engineer</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto mt-8 p-4">
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap border-b border-gray-200 mb-6 bg-white rounded-t-lg shadow-sm">
+            <button onclick="showTab('ly-thuyet')" id="btn-ly-thuyet" class="tab-btn px-6 py-3 font-medium text-blue-600 border-b-2 border-blue-600">Lý Thuyết & Ví Dụ</button>
+            <button onclick="showTab('mo-phong')" id="btn-mo-phong" class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-blue-600 transition">Mô Phỏng P-N</button>
+            <button onclick="showTab('bai-tap')" id="btn-bai-tap" class="tab-btn px-6 py-3 font-medium text-gray-500 hover:text-blue-600 transition">Bài Tập Rèn Luyện</button>
+        </div>
+
+        <!-- Tab Content: Lý thuyết -->
+        <div id="ly-thuyet" class="tab-content active space-y-8 animate-fadeIn">
+            <!-- Section 1 -->
+            <section class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
+                <h2 class="text-xl font-bold text-blue-800 mb-4 flex items-center">
+                    <i class="fas fa-atom mr-2"></i> 1. Cấu trúc nguyên tử & Bán dẫn thuần
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-4">Mọi linh kiện điện tử hiện đại đều bắt đầu từ nguyên tố **Silicon (Si)**. Silicon có 4 electron ở lớp ngoài cùng, tạo thành mạng tinh thể bền vững thông qua các liên kết cộng hóa trị.</p>
+                        <ul class="list-disc ml-5 space-y-2 text-gray-700">
+                            <li><strong>Nhiệt độ 0K:</strong> Là chất cách điện lý tưởng.</li>
+                            <li><strong>Nhiệt độ phòng:</strong> Các electron nhận năng lượng nhiệt, bứt khỏi liên kết tạo ra <strong>Electron tự do</strong> và để lại <strong>Lỗ trống</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg text-center">
+                        <div class="mb-2 font-semibold">Mô hình liên kết Silicon</div>
+                        <div class="grid grid-cols-3 gap-2 w-32 mx-auto">
+                            <div class="w-8 h-8 bg-blue-400 rounded-full mx-auto flex items-center justify-center text-xs text-white">Si</div>
+                            <div class="w-8 h-8 bg-blue-400 rounded-full mx-auto flex items-center justify-center text-xs text-white">Si</div>
+                            <div class="w-8 h-8 bg-blue-400 rounded-full mx-auto flex items-center justify-center text-xs text-white">Si</div>
+                        </div>
+                        <p class="text-xs mt-2 italic text-gray-500">[Cấu trúc mạng tinh thể Si]</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
+                <h2 class="text-xl font-bold text-green-800 mb-4 flex items-center">
+                    <i class="fas fa-flask mr-2"></i> 2. Bán dẫn tạp chất (Loại N & P)
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-blue-700 mb-2 underline">Loại N (Negative)</h3>
+                        <p class="text-sm">Pha tạp Photpho (5e). Dư thừa electron. <strong>Hạt dẫn đa số: Electron.</strong></p>
+                        <div class="mt-4 p-3 bg-white rounded border border-blue-200 text-sm italic">
+                            <strong>Ví dụ thực tế:</strong> Giống như một chiếc xe bus có 40 chỗ nhưng có 41 người, người thừa ra luôn sẵn sàng di chuyển giữa các hàng ghế.
+                        </div>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-red-700 mb-2 underline">Loại P (Positive)</h3>
+                        <p class="text-sm">Pha tạp Boron (3e). Thiếu electron tạo ra lỗ trống. <strong>Hạt dẫn đa số: Lỗ trống.</strong></p>
+                        <div class="mt-4 p-3 bg-white rounded border border-red-200 text-sm italic">
+                            <strong>Ví dụ thực tế:</strong> Xe bus có 40 chỗ nhưng chỉ 39 người. Khi một người chuyển ghế, cái "ghế trống" dường như đang chạy ngược lại.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Tab Content: Mô phỏng -->
+        <div id="mo-phong" class="tab-content space-y-6">
+            <div class="bg-white p-8 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold mb-6 text-center">Trình Mô Phỏng Tiếp Giáp P-N</h2>
+                
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-bold text-red-500">Vùng P (+)</span>
+                        <span class="font-bold text-blue-500">Vùng N (-)</span>
+                    </div>
+                    <div class="p-n-junction" id="junction-box">
+                        <div class="depletion-zone" id="depletion-layer">VÙNG NGHÈO</div>
+                        <!-- Electrons & Holes (visual dots) -->
+                        <div class="absolute left-4 w-3 h-3 bg-white rounded-full opacity-70"></div>
+                        <div class="absolute left-10 w-3 h-3 bg-white rounded-full opacity-70"></div>
+                        <div class="absolute right-4 w-3 h-3 bg-black rounded-full opacity-70"></div>
+                        <div class="absolute right-10 w-3 h-3 bg-black rounded-full opacity-70"></div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4 text-center">
+                    <button onclick="simulatePN('none')" class="bg-gray-200 hover:bg-gray-300 p-4 rounded-lg font-bold">Không cấp điện</button>
+                    <button onclick="simulatePN('forward')" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-lg font-bold">Phân cực Thuận</button>
+                    <button onclick="simulatePN('reverse')" class="bg-red-500 hover:bg-red-600 text-white p-4 rounded-lg font-bold">Phân cực Nghịch</button>
+                </div>
+
+                <div id="simulation-desc" class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded text-center italic">
+                    Chọn một chế độ để xem sự thay đổi của Vùng Nghèo.
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Bài tập -->
+        <div id="bai-tap" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold mb-6">Kiểm tra kiến thức (Tự động chấm)</h2>
+                
+                <div id="quiz-container" class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="quiz-item">
+                        <p class="font-semibold mb-3">Câu 1: Ở nhiệt độ không tuyệt đối (0K), chất bán dẫn thuần trở thành?</p>
+                        <div class="space-y-2">
+                            <label class="block p-3 border rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q1" value="a"> A. Chất dẫn điện cực tốt.
+                            </label>
+                            <label class="block p-3 border rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q1" value="b"> B. Chất cách điện.
+                            </label>
+                            <label class="block p-3 border rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q1" value="c"> C. Siêu dẫn.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="quiz-item">
+                        <p class="font-semibold mb-3">Câu 2: Để tạo ra bán dẫn loại P, người ta pha tạp nguyên tố có mấy electron lớp ngoài cùng?</p>
+                        <div class="space-y-2">
+                            <label class="block p-3 border rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q2" value="3"> A. 3 electron.
+                            </label>
+                            <label class="block p-3 border rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q2" value="4"> B. 4 electron.
+                            </label>
+                            <label class="block p-3 border rounded hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="q2" value="5"> C. 5 electron.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="checkQuiz()" class="mt-8 w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">Nộp bài & Xem kết quả</button>
+                
+                <div id="quiz-result" class="mt-6 hidden p-4 rounded-lg text-center font-bold"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white p-8 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2024 Gia Sư Điện Tử Cơ Sở - Tài liệu tham khảo: Trần Thu Hà, Boylestad.</p>
+            <p class="text-sm text-gray-400 mt-2">Học tốt - Làm giỏi - Thành công trong lĩnh vực Mechatronics</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Deactivate all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                btn.classList.add('text-gray-500');
+            });
+            
+            // Show target tab
+            document.getElementById(tabId).classList.add('active');
+            // Activate target button
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('text-gray-500');
+            activeBtn.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+        }
+
+        function simulatePN(mode) {
+            const layer = document.getElementById('depletion-layer');
+            const desc = document.getElementById('simulation-desc');
+            
+            if (mode === 'forward') {
+                layer.style.width = '5px';
+                layer.style.transition = 'all 0.5s ease';
+                desc.innerHTML = "<strong>Phân cực Thuận:</strong> Điện thế ngoài ép vùng nghèo nhỏ lại. Khi điện áp > 0.7V, dòng điện có thể chạy qua dễ dàng.";
+                desc.className = "mt-6 p-4 bg-green-50 border border-green-200 rounded text-center italic text-green-700";
+            } else if (mode === 'reverse') {
+                layer.style.width = '60px';
+                layer.style.transition = 'all 0.5s ease';
+                desc.innerHTML = "<strong>Phân cực Nghịch:</strong> Vùng nghèo mở rộng ra, đóng vai trò như một bức tường ngăn cản dòng điện. Dòng điện lúc này gần như bằng 0.";
+                desc.className = "mt-6 p-4 bg-red-50 border border-red-200 rounded text-center italic text-red-700";
+            } else {
+                layer.style.width = '20px';
+                desc.innerHTML = "<strong>Trạng thái cân bằng:</strong> Vùng nghèo hình thành tự nhiên do sự khuếch tán của hạt dẫn tại mặt tiếp xúc.";
+                desc.className = "mt-6 p-4 bg-gray-50 border border-gray-200 rounded text-center italic text-gray-700";
+            }
+        }
+
+        function checkQuiz() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            if (!q1 || !q2) {
+                alert("Vui lòng trả lời hết các câu hỏi!");
+                return;
+            }
+
+            let score = 0;
+            if (q1.value === 'b') score++;
+            if (q2.value === '3') score++;
+
+            resultDiv.classList.remove('hidden', 'bg-red-100', 'bg-green-100', 'text-red-700', 'text-green-700');
+            
+            if (score === 2) {
+                resultDiv.innerText = "Tuyệt vời! Bạn trả lời đúng 2/2 câu. Bạn đã sẵn sàng sang Chương 2!";
+                resultDiv.classList.add('bg-green-100', 'text-green-700');
+            } else {
+                resultDiv.innerText = "Bạn đạt " + score + "/2 điểm. Hãy đọc lại lý thuyết phần Loại P và Tính chất nhiệt độ nhé!";
+                resultDiv.classList.add('bg-red-100', 'text-red-700');
+            }
+        }
+    </script>
+</body>
+</html>
